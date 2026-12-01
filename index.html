@@ -163,13 +163,25 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--sans); }
 .pich { display: grid; grid-template-columns: 560px 1fr; gap: 56px; margin-top: 24px; height: 680px; }
 .pich .lead { font-size: 27px; line-height: 1.45; color: var(--ink-muted); margin: 26px 0 0; }
 .pich .fecha { font-size: 30px; font-weight: 500; color: var(--green); margin-top: 22px; }
-.norm-fecha { font-size: 30px; font-weight: 500; color: var(--green); margin-top: 18px; }
-.norm-lead { font-size: 27px; line-height: 1.45; color: var(--ink-muted); margin: 14px 0 0; }
-.norm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
-.norm-c { border: 1px solid var(--border); border-radius: var(--r-lg); padding: 30px 32px 34px; background: rgba(255,255,255,.03); }
-.norm-n { width: 56px; height: 56px; border-radius: 999px; border: 3px solid var(--green); color: var(--green); font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 18px rgba(57,255,20,.35); }
-.norm-c h3 { font-size: 34px; line-height: 1.15; font-weight: 700; margin-top: 22px; }
-.norm-c p { font-size: 24px; line-height: 1.45; color: var(--ink-muted); margin: 14px 0 0; }
+.norm-g { display: grid; grid-template-columns: 780px minmax(0, 1fr); gap: 52px; margin-top: 18px; height: 700px; }
+.norm-g .h-m { margin-top: 0; }
+.norm-fecha { font-size: 28px; font-weight: 500; color: var(--green); margin-top: 12px; }
+.norm-lead { font-size: 24px; line-height: 1.4; color: var(--ink-muted); margin: 14px 0 0; }
+.norm { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+.norm-c { display: grid; grid-template-columns: 52px 1fr; gap: 18px; align-items: start; }
+.norm-n { width: 48px; height: 48px; border-radius: 999px; border: 3px solid var(--green); color: var(--green); font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 16px rgba(57,255,20,.35); }
+.norm-c h3 { font-size: 28px; line-height: 1.15; font-weight: 700; }
+.norm-c p { font-size: 22px; line-height: 1.35; color: var(--ink-muted); margin: 4px 0 0; }
+.norm-gracias { margin-top: 26px; border: 2px solid var(--green); border-radius: var(--r-lg); padding: 18px 24px; box-shadow: 0 0 24px rgba(57,255,20,.18); }
+.norm-gracias .t { font-size: 30px; font-weight: 700; color: var(--green); line-height: 1.2; }
+.norm-gracias .s { font-size: 24px; color: var(--ink); margin-top: 6px; }
+.norm-fotos { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; min-height: 0; }
+.norm-fotos .ef { overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--border); min-height: 0; }
+.norm-fotos .ef:first-child { grid-row: span 2; }
+.norm-fotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.norm-fotos .ef:nth-child(1) img { object-position: 55% 78%; }
+.norm-fotos .ef:nth-child(2) img { object-position: center 55%; }
+.norm-fotos .ef:nth-child(3) img { object-position: center 55%; }
 .pich .lead b { color: var(--green); font-weight: 500; }
 .pelota-wrap { margin-top: 40px; }
 .pelota { width: 170px; height: 170px; display: block; filter: drop-shadow(0 0 18px rgba(57,255,20,.35)); animation: pelota-gira 9s linear infinite; }
@@ -746,16 +758,26 @@ const LAMINAS = [
         </div>
       </section>` },
 
-  /* Capacitación normativa (30/11). Si llegan fotos: agregarlas como archivos aparte */
-  { grupo: "Aprendemos juntos", dur: 18, html: () => `<section class="slide">
+  /* Capacitación normativa (30/11). Fotos en archivos aparte: capacitacion/*.jpg */
+  { grupo: "Aprendemos juntos", dur: 20, html: () => `<section class="slide">
         <div class="eyebrow rise">Aprendemos juntos</div>
-        <h2 class="h-l rise d1">Capacitación <span class="hl">normativa</span></h2>
-        <div class="norm-fecha rise d2">Lunes 30 de noviembre</div>
-        <p class="norm-lead rise d2">Participamos en una capacitación sobre temas clave para trabajar mejor:</p>
-        <div class="norm rise d3">
-          <div class="norm-c"><div class="norm-n">1</div><h3>Modelo de Prevención de Delitos</h3><p>Conocer los riesgos de cada área y cómo actuar para hacer bien nuestro trabajo, de forma segura y dentro de la ley.</p></div>
-          <div class="norm-c"><div class="norm-n">2</div><h3>Ley Karin</h3><p>Ya está vigente y nos compromete a todos a prevenir el acoso y la violencia en el trabajo.</p></div>
-          <div class="norm-c"><div class="norm-n">3</div><h3>Libre Competencia</h3><p>Qué información podemos compartir y cuál no.</p></div>
+        <div class="norm-g">
+          <div style="min-width:0">
+            <h2 class="h-m rise d1">Capacitación <span class="hl">normativa</span></h2>
+            <div class="norm-fecha rise d2">Lunes 30 de noviembre</div>
+            <p class="norm-lead rise d2">Temas clave para trabajar mejor:</p>
+            <div class="norm rise d3">
+              <div class="norm-c"><div class="norm-n">1</div><div><h3>Modelo de Prevención de Delitos</h3><p>Los riesgos de cada área y cómo actuar para trabajar bien, seguros y dentro de la ley.</p></div></div>
+              <div class="norm-c"><div class="norm-n">2</div><div><h3>Ley Karin</h3><p>Ya está vigente: entre todos prevenimos el acoso y la violencia en el trabajo.</p></div></div>
+              <div class="norm-c"><div class="norm-n">3</div><div><h3>Libre Competencia</h3><p>Qué información podemos compartir y cuál no.</p></div></div>
+            </div>
+            <div class="norm-gracias rise d3"><div class="t">¡Gracias a todos los que asistieron!</div><div class="s">Felicitaciones: la asistencia fue altísima.</div></div>
+          </div>
+          <div class="norm-fotos rise d2">
+            <div class="ef"><img src="capacitacion/charla.jpg" alt="Charla del Modelo de Prevención de Delitos"></div>
+            <div class="ef"><img src="capacitacion/panel.jpg" alt="Equipo de abastibletec en el escenario"></div>
+            <div class="ef"><img src="capacitacion/grupo.jpg" alt="Relatores de la capacitación"></div>
+          </div>
         </div>
       </section>` },
 
