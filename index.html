@@ -163,6 +163,12 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--sans); }
 .pich { display: grid; grid-template-columns: 560px 1fr; gap: 56px; margin-top: 24px; height: 680px; }
 .pich .lead { font-size: 27px; line-height: 1.45; color: var(--ink-muted); margin: 26px 0 0; }
 .pich .fecha { font-size: 30px; font-weight: 500; color: var(--green); margin-top: 22px; }
+.mv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 44px; }
+.mv-c { border: 1px solid var(--border); border-radius: var(--r-lg); padding: 36px 42px 40px; background: rgba(255,255,255,.03); }
+.mv-e { font-size: 64px; line-height: 1; }
+.mv-t { font-size: 26px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--green); margin-top: 22px; }
+.mv-c p { font-size: 34px; line-height: 1.4; font-weight: 300; margin: 16px 0 0; }
+.mv-c p b { font-weight: 700; }
 .norm-g { display: grid; grid-template-columns: 780px minmax(0, 1fr); gap: 52px; margin-top: 18px; height: 700px; }
 .norm-g .h-m { margin-top: 0; }
 .norm-fecha { font-size: 28px; font-weight: 500; color: var(--green); margin-top: 12px; }
@@ -684,14 +690,15 @@ const LAMINAS = [
         <div class="hello rise d2">${saludo}, equipo ATEC.</div>
       </section>`; } },
 
-  { grupo: "Nuestra cultura · Misión", html: () => `<section class="slide statement">
-      <div class="eyebrow rise">Nuestra cultura · Misión</div>
-      <p class="text rise d1">Impulsamos la <span class="hl">transformación energética</span> del sector industrial con soluciones integrales, eficientes y sostenibles, que combinan innovación tecnológica y excelencia técnica para construir un futuro <b>más limpio y competitivo</b>.</p>
-    </section>` },
-
-  { grupo: "Nuestra cultura · Visión", html: () => `<section class="slide statement">
-      <div class="eyebrow rise">Nuestra cultura · Visión</div>
-      <p class="text rise d1">Ser <span class="hl">líderes en la transformación energética</span> del sector industrial en Chile y Latinoamérica, con soluciones que impacten positivamente en el medioambiente, la competitividad de nuestros clientes y <b>el futuro del país</b>.</p>
+  { grupo: "Nuestra cultura · Misión y Visión", html: () => `<section class="slide">
+      <div class="eyebrow rise">Nuestra cultura</div>
+      <h2 class="h-m rise d1">Misión y <span class="hl">visión</span></h2>
+      <div class="mv rise d2">
+        <div class="mv-c"><div class="mv-e" aria-hidden="true">⚡</div><div class="mv-t">Misión</div>
+          <p>Impulsamos la <span class="hl">transformación energética</span> del sector industrial con soluciones integrales, eficientes y sostenibles, que combinan innovación tecnológica y excelencia técnica para construir un futuro <b>más limpio y competitivo</b>.</p></div>
+        <div class="mv-c"><div class="mv-e" aria-hidden="true">🚀</div><div class="mv-t">Visión</div>
+          <p>Ser <span class="hl">líderes en la transformación energética</span> del sector industrial en Chile y Latinoamérica, con soluciones que impacten positivamente en el medioambiente, la competitividad de nuestros clientes y <b>el futuro del país</b>.</p></div>
+      </div>
     </section>` },
 
   { grupo: "Nuestra cultura · Valores", dur: 20, valores: true, html: () => `<section class="slide">
