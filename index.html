@@ -184,7 +184,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--sans); }
 .etm-fotos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; min-height: 0; margin-top: -57px; }
 .etm-fotos .ef { overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--border); min-height: 0; }
 .etm-fotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.etm-fotos .ef:nth-child(1) img { object-position: center 62%; }
+.etm-fotos .ef:nth-child(1) img { object-position: center 60%; }
 .etm-fotos .ef:nth-child(2) img { object-position: center 18%; }
 .etm-fotos .ef:nth-child(3) img { object-position: 50% 65%; transform: scale(1.5); transform-origin: 38% 72%; }
 .etm-fotos .ef:nth-child(4) img { object-position: center 50%; }
@@ -553,6 +553,7 @@ const ETMDAY = {
 };
 /* Foto 2 (panel corporativos/startups) reemplazada el 24/11 por una más cercana y nítida (archivo aparte del artifact) */
 ETMDAY.fotos[1] = "etm-panel.jpg";
+ETMDAY.fotos[0] = "etm-ignacio.jpg"; /* 1/12: foto de Ignacio con el grupo del panel, sin logos */
 
 const TZ = "America/Santiago";
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
