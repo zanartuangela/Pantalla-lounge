@@ -952,6 +952,7 @@ function siguiente() {
   if (L.spot) { spotIdx = (spotIdx + 1) % GERENCIAS.length; store("atec-spot", spotIdx); }
   if (L.ben) { benIdx = (benIdx + 1) % BENEFICIOS.length; store("atec-ben", benIdx); }
   if (L.trivia) { trivIdx = (trivIdx + 1) % TRIVIA.length; store("atec-triv", trivIdx); }
+  if (i === lista.length - 1 && hayVersionNueva) { location.reload(); return; }
   if (i === lista.length - 1) construir();
   mostrar(i + 1);
 }
@@ -995,7 +996,30 @@ function despertar() {
 addEventListener("mousemove", despertar); addEventListener("touchstart", despertar, { passive: true });
 async function noDormir() { try { if ("wakeLock" in navigator) await navigator.wakeLock.request("screen"); } catch (e) {} }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { noDormir(); if (!paused) mostrar(i); } });
-/* Sin recarga automática: la TV no tiene internet. Fecha, cumpleaños y pregunta del día se recalculan solos en cada vuelta. */
+/* Actualización automática (1/12): la TV sí tiene internet. Cada 5 minutos revisa si se publicó una versión nueva;
+   si la ve dos veces seguidas, recarga al terminar la vuelta. Sin internet no recarga y sigue mostrando lo que tiene. */
+let firmaInicial = null, ultimaFirma = null, hayVersionNueva = false;
+async function firmaActual() {
+  try {
+    const r = await fetch(location.href, { method: "HEAD", cache: "no-store" });
+    if (!r.ok) return null;
+    const h = r.headers, f = h.get("etag") || h.get("last-modified") || h.get("content-length");
+    if (f) return "h:" + f;
+    const r2 = await fetch(location.href, { cache: "no-store" });
+    if (!r2.ok) return null;
+    const t = await r2.text(); let x = 0;
+    for (let k = 0; k < t.length; k += 97) x = (x * 31 + t.charCodeAt(k)) | 0;
+    return "t:" + t.length + ":" + x;
+  } catch (e) { return null; }
+}
+(async () => { firmaInicial = await firmaActual(); })();
+setInterval(async () => {
+  const f = await firmaActual();
+  if (!f) return;
+  if (!firmaInicial) { firmaInicial = f; return; }
+  if (f !== firmaInicial && f === ultimaFirma) hayVersionNueva = true;
+  ultimaFirma = f;
+}, 5 * 60 * 1000);
 
 /* Si el video de fondo se pausa, lo vuelve a reproducir */
 setInterval(() => { const v = document.getElementById("keepawake"); if (v && v.paused) v.play().catch(() => {}); }, 10000);
