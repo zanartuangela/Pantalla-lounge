@@ -160,6 +160,11 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--sans); }
 
 /* EtMday */
 .etm { display: grid; grid-template-columns: 640px 1fr; gap: 48px; margin-top: 8px; height: 652px; }
+.pich { display: grid; grid-template-columns: 560px 1fr; gap: 56px; margin-top: 24px; height: 680px; }
+.pich .lead { font-size: 27px; line-height: 1.45; color: var(--ink-muted); margin: 26px 0 0; }
+.pich .fecha { font-size: 30px; font-weight: 500; color: var(--green); margin-top: 22px; }
+.pich .ef { overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--border); min-height: 0; }
+.pich .ef img { width: 100%; height: 100%; object-fit: cover; object-position: center 72%; display: block; }
 .etm-pie { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 24px; color: var(--ink-muted); }
 .etm-logo { display: inline-block; background: #0c3a1e; border-radius: var(--r-lg); padding: 14px 22px 12px; margin-top: 22px; }
 .etm-logo img { height: 74px; display: block; }
@@ -696,6 +701,20 @@ const LAMINAS = [
         </div>
         <div class="etm-pie rise d3">Nos representaron: Ignacio Mackenna · Martín Klempau · Tomás Molina · Juan Pablo Contardo · Karis Letelier</div>
       </section>`; } },
+
+  /* Pichanga abastibletec (30/11). Foto en archivo aparte del artifact: pichanga.jpg */
+  { grupo: "Vida de equipo", dur: 16, html: () => `<section class="slide">
+        <div class="eyebrow rise">Vida de equipo</div>
+        <div class="pich">
+          <div style="min-width:0">
+            <h2 class="h-l rise d1">Pichanga <span class="hl">abastibletec</span></h2>
+            <div class="fecha rise d2">Lunes 30 de noviembre</div>
+            <p class="lead rise d2">Nos juntamos a jugar a la pelota y estuvo muy buena. ¡Gracias a todos los que se sumaron!</p>
+            <p class="lead rise d3">¿Te sumas a la próxima?</p>
+          </div>
+          <div class="ef rise d2"><img src="pichanga.jpg" alt="Equipo de abastibletec después de la pichanga"></div>
+        </div>
+      </section>` },
 
   { grupo: "Nuestra gente", barras: true, html: () => {
       const rows = [...GERENCIAS.map(g => [g.corto, g.n]).sort((a, b) => b[1] - a[1]), ["Gerencia General", GG]];
