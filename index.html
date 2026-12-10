@@ -234,6 +234,21 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--sans); }
 .reco-p .n em { font-style: normal; color: var(--green); }
 .reco-p .r { font-size: 21px; color: var(--ink-muted); margin-top: 6px; line-height: 1.3; min-height: 2.6em; }
 
+
+/* Capacitación Enerview */
+.ener { display: grid; grid-template-columns: 760px minmax(0, 1fr); gap: 64px; margin-top: 18px; height: 700px; }
+.ener-ok { display: inline-block; border: 2px solid var(--green); border-radius: 999px; padding: 10px 24px; font-size: 26px; font-weight: 700; color: var(--green); box-shadow: 0 0 24px rgba(57,255,20,.18); margin-top: 22px; }
+.ener-k { font-size: 26px; color: var(--ink-muted); margin-top: 34px; }
+.ener .h-m { margin-top: 8px; font-size: 58px; }
+.ener-pill { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.ener-pill span { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 10px 22px; font-size: 25px; font-weight: 500; }
+.ener-pill span.on { background: var(--green); color: #04122b; border-color: var(--green); font-weight: 700; }
+.ener-r { min-width: 0; border-radius: var(--r-lg); background: var(--surface-alt); border: 1px solid var(--border); padding: 34px 40px; align-self: start; }
+.ener-r .t { font-size: 30px; font-weight: 700; padding-bottom: 14px; border-bottom: 2px solid var(--green); }
+.ener-r .norm { gap: 20px; margin-top: 24px; }
+.ener-r .norm-c h3 { font-size: 26px; }
+.ener-r .norm-c p { font-size: 21px; }
+
 /* Cumpleaños */
 .bday-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 40px; margin-top: 44px; }
 .bday-grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 64px; }
@@ -803,6 +818,29 @@ const LAMINAS = [
         </div>
       </section>` },
 
+  { grupo: "Aprendemos juntos · Enerview", dur: 20, cuando: () => { const t = hoy(); return t.y * 10000 + t.m * 100 + t.d <= 20261217; }, html: () => {
+      const t = hoy(), esHoy = t.y === 2026 && t.m === 12 && t.d === 17;
+      const temas = [["Nuestro portafolio", "Las cinco líneas y sus productos"],
+        ["Monitoreo Inteligente de Centrales Térmicas", "Disponible (v1.0)"],
+        ["Preview Vaporizadores y Quemadores", "Vaporizadores: en habilitación en Enerview 2.0. Quemadores: en construcción"],
+        ["Conversemos", "Dudas y casos de clientes"],
+        ["Dónde encontrar todo", "Material y contactos"]];
+      return `<section class="slide">
+        <div class="eyebrow rise">Aprendemos juntos · Capacitación Productos Digitales</div>
+        <div class="ener">
+          <div style="min-width:0">
+            <div class="ener-ok rise d1">¡La primera sesión salió increíble! 🙌</div>
+            <div class="ener-k rise d1">${esHoy ? "Hoy es la" : "Se viene la"} <b style="color:var(--ink)">sesión 2</b></div>
+            <h2 class="h-m rise d2">Monitoreo Inteligente de <span class="hl">Centrales Térmicas y Vaporizadores</span></h2>
+            <div class="ener-pill rise d3"><span class="on">${esHoy ? "HOY" : "Jueves 17 dic"} · 11:00 h</span><span>📍 Sala R12</span><span>1 hora</span></div>
+            <p class="lead rise d3" style="font-size:26px;line-height:1.45;color:var(--ink-muted);margin-top:30px">Trae tus dudas y casos de clientes. ¡Te esperamos!</p>
+          </div>
+          <div class="ener-r rise d2"><div class="t">Qué veremos</div>
+            <div class="norm">${temas.map(([h, p], i) => `<div class="norm-c"><div class="norm-n">${i + 1}</div><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join("")}</div>
+          </div>
+        </div>
+      </section>`; } },
+
   { grupo: "Reconocimientos", dur: 18, html: () => `<section class="slide"><div class="confetti" data-n="60"></div>
         <div class="eyebrow rise">Reconocimientos · Compañerismo y compromiso</div>
         <div class="reco">
@@ -912,7 +950,7 @@ const LAMINAS = [
 /* Acuerdos para la oficina: aparece 2 veces por vuelta */
 (() => { const a = LAMINAS.find(l => l.grupo === "Acuerdos para la oficina"); const k = LAMINAS.findIndex(l => l.grupo === "Conoce a los equipos"); LAMINAS.splice(k + 1, 0, a); })();
 /* Pregunta del día: última lámina de la vuelta */
-LAMINAS.push(pollSlide());
+/* Pregunta del día desactivada el 10/12 a pedido de Ángela: LAMINAS.push(pollSlide()); */
 
 /* ============================================================
    MOTOR DE ROTACIÓN
