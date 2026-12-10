@@ -1024,5 +1024,12 @@ setInterval(async () => {
 /* Si el video de fondo se pausa, lo vuelve a reproducir */
 setInterval(() => { const v = document.getElementById("keepawake"); if (v && v.paused) v.play().catch(() => {}); }, 10000);
 
+/* Pantalla completa (10/12): un clic en cualquier parte de la presentación la pone a pantalla completa y oculta la franja blanca de claude.ai. Esc para salir. */
+document.addEventListener("click", () => {
+  const d = document, el = d.documentElement;
+  if (d.fullscreenElement || d.webkitFullscreenElement) return;
+  try { const p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+});
+
 ajustar(); reloj(); construir(); mostrar(0); noDormir();
 </script>
