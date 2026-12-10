@@ -249,6 +249,39 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--sans); }
 .ener-r .norm-c h3 { font-size: 26px; }
 .ener-r .norm-c p { font-size: 21px; }
 
+
+/* Acuerdos para la oficina (visual) */
+.ofi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 30px; }
+.ofi-c { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 18px 22px 24px; position: relative; min-width: 0; }
+.ofi-ill { height: 290px; border-radius: 18px; background: rgba(52,196,108,.07); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 26px 10px 10px; }
+.ofi-ill svg { width: 100%; height: 100%; }
+.ofi-n { position: absolute; top: 16px; left: 18px; width: 46px; height: 46px; border-radius: 999px; background: var(--green); color: #04122b; font-weight: 700; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+.ofi-k { font-size: 18px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); font-weight: 500; margin-top: 14px; }
+.ofi-t { font-size: 29px; font-weight: 700; line-height: 1.15; margin-top: 6px; }
+.ofi-s { font-size: 21px; line-height: 1.35; color: var(--ink-muted); margin-top: 8px; }
+.ofi-val { margin-top: 30px; font-size: 27px; color: var(--ink-muted); text-align: center; }
+.ofi-val b { color: var(--green); }
+.ofi-erase { animation: ofiErase 2.6s ease-in-out infinite alternate; }
+@keyframes ofiErase { from { transform: translateX(-62px); } to { transform: translateX(58px); } }
+.ofi-ink { animation: ofiInk 5.2s ease-in-out infinite; }
+@keyframes ofiInk { 0%, 15% { opacity: .9; } 50%, 70% { opacity: .08; } 100% { opacity: .9; } }
+.ofi-cupup { animation: ofiCupUp 3.2s ease-in-out infinite; }
+@keyframes ofiCupUp { 0%, 25% { transform: translate(0, 0); opacity: 1; } 75% { transform: translate(34px, -46px); opacity: 0; } 100% { transform: translate(0, 0); opacity: 0; } }
+.ofi-drop { animation: ofiDrop 2.4s cubic-bezier(.5,0,.8,.4) infinite; }
+@keyframes ofiDrop { 0% { transform: translateY(-44px); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(26px); opacity: 1; } 85%, 100% { transform: translateY(34px); opacity: 0; } }
+.ofi-bub { animation: ofiBub 2.8s ease-in infinite; }
+.ofi-bub.b2 { animation-delay: .9s; } .ofi-bub.b3 { animation-delay: 1.8s; }
+@keyframes ofiBub { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-58px); opacity: 0; } }
+.ofi-toss { animation: ofiToss 2.6s ease-in-out infinite; }
+@keyframes ofiToss { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 45% { transform: translate(46px, -52px); } 80% { transform: translate(92px, 6px); opacity: 1; } 90%, 100% { transform: translate(92px, 14px); opacity: 0; } }
+.ofi-tw { animation: ofiTw 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.ofi-tw.t2 { animation-delay: .6s; } .ofi-tw.t3 { animation-delay: 1.2s; }
+@keyframes ofiTw { 0%, 100% { transform: scale(.4); opacity: .2; } 50% { transform: scale(1); opacity: 1; } }
+.ofi-car { animation: ofiCar 4.5s ease-out infinite; }
+@keyframes ofiCar { 0% { transform: translateX(-150px); opacity: 0; } 12% { opacity: 1; } 45%, 100% { transform: translateX(0); opacity: 1; } }
+.ofi-ok { animation: ofiOk 4.5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ofiOk { 0%, 45% { transform: scale(0); } 55% { transform: scale(1.2); } 62%, 100% { transform: scale(1); } }
+
 /* Cumpleaños */
 .bday-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 40px; margin-top: 44px; }
 .bday-grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 64px; }
@@ -936,14 +969,49 @@ const LAMINAS = [
 
   { grupo: "Acuerdos para la oficina", dur: 20, html: () => `<section class="slide">
       <div class="eyebrow rise">Acuerdos para la oficina</div>
-      <h2 class="h-l rise d1" style="font-size:76px">La oficina es de todos, <span class="hl">cuidarla también</span></h2>
-      <div class="pacts rise d2">
-        <div class="pact"><div class="num">1</div><div><div class="k">Si reservaste la sala</div><div class="t">Déjala como te gustaría recibirla</div><div class="s">Al terminar, retira vasos y tazas, y borra la pizarra.</div></div></div>
-        <div class="pact"><div class="num">2</div><div><div class="k">Lavavajillas</div><div class="t">Lo que usas va al lavavajillas</div><div class="s">Solo si está lleno, deja tus cosas en el lavaplatos.</div></div></div>
-        <div class="pact"><div class="num">3</div><div><div class="k">Tu puesto de trabajo</div><div class="t">Limpio antes de irte</div><div class="s">Bota la basura y deja tu escritorio despejado.</div></div></div>
-        <div class="pact"><div class="num">4</div><div><div class="k">Estacionamiento de visitas</div><div class="t">¿Recibes visitas? Avisa con anticipación</div><div class="s">Agenda con tiempo el estacionamiento con Servicios Generales.</div></div></div>
-      </div>
-      <div class="pact-value rise d3"><span>Nuestro valor</span>La <b>Colaboración</b> es un valor que nos mueve, y se construye en cada gesto.</div>
+      <h2 class="h-l rise d1" style="font-size:72px">La oficina es de todos, <span class="hl">cuidarla también</span></h2>
+      <div class="ofi rise d2"><div class="ofi-c"><div class="ofi-ill"><svg viewBox="0 0 300 210" aria-hidden="true">
+  <rect x="58" y="14" width="184" height="112" rx="8" fill="#eef3fb" stroke="#8fa3bf" stroke-width="4"/>
+  <line x1="92" y1="126" x2="80" y2="160" stroke="#8fa3bf" stroke-width="5" stroke-linecap="round"/><line x1="208" y1="126" x2="220" y2="160" stroke="#8fa3bf" stroke-width="5" stroke-linecap="round"/>
+  <g class="ofi-ink" fill="none" stroke="#14a8e1" stroke-width="5" stroke-linecap="round"><path d="M82 46 q15 -14 30 0 t30 0 t30 0"/><path d="M84 74 h70"/><path d="M168 70 l20 16 l26 -30"/><path d="M84 100 h104"/></g>
+  <g class="ofi-erase"><rect x="132" y="88" width="46" height="24" rx="5" fill="var(--green)"/><rect x="132" y="104" width="46" height="8" rx="3" fill="#0b1a33" opacity=".35"/></g>
+  <rect x="30" y="176" width="240" height="14" rx="5" fill="#3a5078"/>
+  <g class="ofi-cupup"><path d="M196 152 h26 l-3 24 h-20 z" fill="#ffffff"/><path d="M222 158 q10 0 10 8 t-11 8" fill="none" stroke="#ffffff" stroke-width="4"/></g>
+  <path class="ofi-tw t1" d="M48 21L51 27L57 30L51 33L48 39L45 33L39 30L45 27Z" fill="#ffe714"/><path class="ofi-tw t2" d="M262 43L265 49L271 52L265 55L262 61L259 55L253 52L259 49Z" fill="var(--green)"/><path class="ofi-tw t3" d="M254 103L257 109L263 112L257 115L254 121L251 115L245 112L251 109Z" fill="#ffffff"/>
+</svg></div><div class="ofi-n">1</div><div class="ofi-k">Sala de reuniones</div><div class="ofi-t">Déjala como te gustaría recibirla</div><div class="ofi-s">Retira vasos y tazas, y borra la pizarra.</div></div><div class="ofi-c"><div class="ofi-ill"><svg viewBox="0 0 300 210" aria-hidden="true">
+  <rect x="78" y="56" width="144" height="144" rx="12" fill="#c9d3e6"/>
+  <rect x="78" y="56" width="144" height="30" rx="12" fill="#8fa3bf"/><rect x="78" y="74" width="144" height="12" fill="#8fa3bf"/>
+  <circle cx="196" cy="71" r="6" fill="var(--green)"/><circle cx="176" cy="71" r="6" fill="#0b1a33" opacity=".35"/><rect x="96" y="66" width="44" height="10" rx="5" fill="#0b1a33" opacity=".3"/>
+  <rect x="100" y="102" width="100" height="8" rx="4" fill="#8fa3bf"/>
+  <rect x="92" y="118" width="116" height="68" rx="8" fill="#eef3fb"/>
+  <circle class="ofi-bub" cx="118" cy="168" r="7" fill="none" stroke="#14a8e1" stroke-width="3"/><circle class="ofi-bub b2" cx="150" cy="172" r="9" fill="none" stroke="#14a8e1" stroke-width="3"/><circle class="ofi-bub b3" cx="182" cy="166" r="6" fill="none" stroke="#14a8e1" stroke-width="3"/>
+  <g class="ofi-drop"><path d="M136 10 h28 l-4 26 h-20 z" fill="#ffffff"/><path d="M164 16 q11 0 11 9 t-12 9" fill="none" stroke="#ffffff" stroke-width="4"/></g>
+  <path d="M236 98 l10 10 l20 -24" fill="none" stroke="var(--green)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ofi-tw t1" d="M56 111L59 117L65 120L59 123L56 129L53 123L47 120L53 117Z" fill="#ffe714"/><path class="ofi-tw t3" d="M250 151L253 157L259 160L253 163L250 169L247 163L241 160L247 157Z" fill="#ffffff"/>
+</svg></div><div class="ofi-n">2</div><div class="ofi-k">Lavavajillas</div><div class="ofi-t">Lo que usas, al lavavajillas</div><div class="ofi-s">Si está lleno, deja tus cosas en el lavaplatos.</div></div><div class="ofi-c"><div class="ofi-ill"><svg viewBox="0 0 300 210" aria-hidden="true">
+  <rect x="96" y="34" width="112" height="74" rx="8" fill="#3a5078" stroke="#8fa3bf" stroke-width="4"/>
+  <rect x="106" y="44" width="92" height="54" rx="4" fill="#0c1f40"/><path d="M118 82 l16 -14 l14 10 l22 -22" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="108" width="16" height="22" fill="#8fa3bf"/><rect x="126" y="128" width="52" height="8" rx="4" fill="#8fa3bf"/>
+  <rect x="24" y="138" width="210" height="14" rx="5" fill="#3a5078"/><line x1="44" y1="152" x2="44" y2="200" stroke="#3a5078" stroke-width="8"/><line x1="214" y1="152" x2="214" y2="200" stroke="#3a5078" stroke-width="8"/>
+  <path d="M46 120 q-4 -22 10 -28 q-2 16 6 28 z" fill="var(--green)"/><rect x="44" y="120" width="22" height="18" rx="3" fill="#ffe714"/>
+  <path d="M244 150 h44 l-6 52 h-32 z" fill="#8fa3bf"/><rect x="240" y="144" width="52" height="9" rx="4" fill="#c9d3e6"/>
+  <circle class="ofi-toss" cx="168" cy="120" r="9" fill="#ffffff"/>
+  <path class="ofi-tw t1" d="M70 31L73 37L79 40L73 43L70 49L67 43L61 40L67 37Z" fill="#ffe714"/><path class="ofi-tw t2" d="M236 37L239 43L245 46L239 49L236 55L233 49L227 46L233 43Z" fill="var(--green)"/><path class="ofi-tw t3" d="M30 87L33 93L39 96L33 99L30 105L27 99L21 96L27 93Z" fill="#ffffff"/>
+</svg></div><div class="ofi-n">3</div><div class="ofi-k">Tu puesto</div><div class="ofi-t">Limpio antes de irte</div><div class="ofi-s">Bota la basura y deja tu escritorio despejado.</div></div><div class="ofi-c"><div class="ofi-ill"><svg viewBox="0 0 300 210" aria-hidden="true">
+  <rect x="10" y="188" width="280" height="6" rx="3" fill="#3a5078"/>
+  <path d="M120 188 v-14 M150 188 v-14 M180 188 v-14" stroke="#3a5078" stroke-width="4" opacity=".0"/>
+  <line x1="246" y1="74" x2="246" y2="188" stroke="#8fa3bf" stroke-width="6"/>
+  <rect x="216" y="20" width="60" height="60" rx="10" fill="#1f6fd6"/><text x="246" y="66" text-anchor="middle" font-family="Ubuntu, sans-serif" font-weight="700" font-size="44" fill="#ffffff">P</text>
+  <g class="ofi-car">
+    <path d="M44 172 v-22 q0 -8 8 -9 l22 -3 l20 -22 q4 -4 10 -4 h54 q6 0 10 4 l22 24 l16 3 q8 2 8 10 v19 z" fill="var(--green)"/>
+    <path d="M102 118 h20 v22 h-40 z M128 118 h26 l18 22 h-44 z" fill="#0c1f40" opacity=".75"/>
+    <circle cx="80" cy="174" r="15" fill="#0b1a33"/><circle cx="80" cy="174" r="6" fill="#c9d3e6"/>
+    <circle cx="176" cy="174" r="15" fill="#0b1a33"/><circle cx="176" cy="174" r="6" fill="#c9d3e6"/>
+  </g>
+  <g class="ofi-ok"><rect x="112" y="18" width="64" height="62" rx="8" fill="#eef3fb"/><rect x="112" y="18" width="64" height="16" rx="8" fill="#e5484d"/><rect x="112" y="28" width="64" height="6" fill="#e5484d"/>
+  <path d="M128 56 l10 10 l20 -22" fill="none" stroke="var(--green)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg></div><div class="ofi-n">4</div><div class="ofi-k">Estacionamiento de visitas</div><div class="ofi-t">¿Recibes visitas? Avisa antes</div><div class="ofi-s">Agenda con tiempo con Servicios Generales.</div></div></div>
+      <div class="ofi-val rise d3">La <b>Colaboración</b> se construye en cada gesto 💚</div>
     </section>` }
 ];
 
