@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Pantalla Lounge ATEC</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -218,6 +219,20 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--sans); }
 .etm-fotos .ef:nth-child(2) img { object-position: center 18%; }
 .etm-fotos .ef:nth-child(3) img { object-position: 50% 65%; transform: scale(1.5); transform-origin: 38% 72%; }
 .etm-fotos .ef:nth-child(4) img { object-position: center 50%; }
+
+
+/* Reconocimientos */
+.reco { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 56px; margin-top: 18px; height: 700px; }
+.reco .lead { font-size: 30px; line-height: 1.45; color: var(--ink-muted); margin: 28px 0 0; }
+.reco .lead b { color: var(--ink); font-weight: 500; }
+.reco-gracias { display: inline-block; margin-top: 34px; border: 2px solid var(--green); border-radius: var(--r-lg); padding: 16px 26px; font-size: 30px; font-weight: 700; color: var(--green); box-shadow: 0 0 24px rgba(57,255,20,.18); }
+.reco-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; min-height: 0; }
+.reco-p { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; min-height: 0; }
+.reco-p .ef { min-height: 0; overflow: hidden; border-radius: var(--r-lg); border: 2px solid var(--green); box-shadow: 0 0 28px rgba(57,255,20,.16); }
+.reco-p img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+.reco-p .n { font-size: 32px; font-weight: 700; margin-top: 18px; line-height: 1.15; }
+.reco-p .n em { font-style: normal; color: var(--green); }
+.reco-p .r { font-size: 21px; color: var(--ink-muted); margin-top: 6px; line-height: 1.3; min-height: 2.6em; }
 
 /* Cumpleaños */
 .bday-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 40px; margin-top: 44px; }
@@ -616,7 +631,7 @@ function llenarConfeti(slide) {
   const box = slide.querySelector(".confetti"); if (!box) return;
   const n = +box.dataset.n || 100, sc = stage.getBoundingClientRect().width / 1920 || 1;
   const sr = slide.getBoundingClientRect(), W = sr.width / sc, H = sr.height / sc;
-  const zonas = [...slide.querySelectorAll(".eyebrow, .h-l, .ph, .bc .dt, .bc .n, .bc .r, .bc.today, .bd, .today-faces img, .today-faces div, .greet, .names, .pill")]
+  const zonas = [...slide.querySelectorAll(".eyebrow, .h-l, .ph, .bc .dt, .bc .n, .bc .r, .bc.today, .bd, .today-faces img, .today-faces div, .greet, .names, .pill, .reco .lead, .reco-gracias, .reco-p")]
     .map(e => e.getBoundingClientRect()).filter(r => r.width > 0)
     .map(r => [(r.left - sr.left) / sc - 14, (r.top - sr.top) / sc - 14 - 24, (r.right - sr.left) / sc + 14, (r.bottom - sr.top) / sc + 14]);
   const cols = ["#39ff14", "#14e1ff", "#ffe714", "#ffffff"]; let s = "", seed = 20251;
@@ -784,6 +799,22 @@ const LAMINAS = [
             <div class="ef"><img src="capacitacion/charla.jpg" alt="Charla del Modelo de Prevención de Delitos"></div>
             <div class="ef"><img src="capacitacion/panel.jpg" alt="Equipo de abastibletec en el escenario"></div>
             <div class="ef"><img src="capacitacion/grupo.jpg" alt="Relatores de la capacitación"></div>
+          </div>
+        </div>
+      </section>` },
+
+  { grupo: "Reconocimientos", dur: 18, html: () => `<section class="slide"><div class="confetti" data-n="60"></div>
+        <div class="eyebrow rise">Reconocimientos · Compañerismo y compromiso</div>
+        <div class="reco">
+          <div style="min-width:0">
+            <h2 class="h-l rise d1">¡Gracias, <span class="hl">K&nbsp;y&nbsp;K</span>!</h2>
+            <p class="lead rise d2">Reconocemos a <b>Katherina Pérez</b> y <b>María Paz Velásquez</b> por su participación en el <b>evento de los 70 años de Abastible</b>.</p>
+            <p class="lead rise d2">Su compañerismo y compromiso hacen la diferencia en nuestro equipo.</p>
+            <div class="reco-gracias rise d3">¡Gracias por ponerse la camiseta! 💚</div>
+          </div>
+          <div class="reco-fotos rise d2">
+            <div class="reco-p"><div class="ef"><img src="reconocimientos/katherina-perez.jpg" alt="Katherina Pérez"></div><div class="n">Katherina <em>Pérez</em></div><div class="r">Subgerente de Inteligencia de Negocios y Tecnología</div></div>
+            <div class="reco-p"><div class="ef"><img src="reconocimientos/maria-paz-velasquez.jpg" alt="María Paz Velásquez"></div><div class="n">María Paz <em>Velásquez</em></div><div class="r">Ejecutiva Comercial Socios PyME</div></div>
           </div>
         </div>
       </section>` },
@@ -1033,3 +1064,5 @@ document.addEventListener("click", () => {
 
 ajustar(); reloj(); construir(); mostrar(0); noDormir();
 </script>
+
+</body></html>
