@@ -282,6 +282,31 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--sans); }
 .ofi-ok { animation: ofiOk 4.5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes ofiOk { 0%, 45% { transform: scale(0); } 55% { transform: scale(1.2); } 62%, 100% { transform: scale(1); } }
 
+
+/* Capacitaciones Claude */
+.cla { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 56px; margin-top: 18px; height: 700px; }
+.cla .h-m { margin-top: 0; font-size: 62px; }
+.cla-sub { font-size: 27px; color: var(--ink-muted); margin-top: 14px; }
+.cla-sub b { color: var(--ink); font-weight: 500; }
+.cla-f { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+.cla-d { display: grid; grid-template-columns: 170px 1fr auto; align-items: center; gap: 18px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 18px 24px; }
+.cla-d .dd { font-size: 27px; font-weight: 700; }
+.cla-d .hh { font-size: 27px; color: var(--ink-muted); }
+.cla-d.next { border: 2px solid var(--green); box-shadow: 0 0 22px rgba(52,196,108,.18); }
+.cla-d.next .dd { color: var(--green); }
+.cla-d.past { opacity: .4; }
+.cla-d .tag { justify-self: end; font-size: 18px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #04122b; background: var(--green); border-radius: 999px; padding: 4px 14px; }
+.cla-r { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.cla-qr { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; background: var(--surface-alt); border: 2px solid var(--green); border-radius: var(--r-lg); padding: 22px 26px; }
+.cla-qr img { width: 200px; height: 200px; border-radius: 12px; display: block; }
+.cla-qr .t { font-size: 30px; font-weight: 700; line-height: 1.15; color: var(--green); }
+.cla-qr .s { font-size: 21px; color: var(--ink-muted); margin-top: 8px; line-height: 1.35; }
+.cla-m1 { border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px 26px; }
+.cla-m1 .k { font-size: 18px; letter-spacing: .14em; text-transform: uppercase; color: #ffe714; font-weight: 700; }
+.cla-m1 .t { font-size: 27px; font-weight: 700; margin-top: 8px; line-height: 1.2; }
+.cla-m1 .s { font-size: 21px; color: var(--ink-muted); margin-top: 8px; line-height: 1.4; }
+.cla-m1 .s b { color: var(--ink); font-weight: 500; }
+
 /* Cumpleaños */
 .bday-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 40px; margin-top: 44px; }
 .bday-grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 64px; }
@@ -850,6 +875,31 @@ const LAMINAS = [
           </div>
         </div>
       </section>` },
+
+  { grupo: "Aprendemos juntos · Claude", dur: 22, cuando: () => { const t = hoy(); return t.y * 10000 + t.m * 100 + t.d <= 20270114; }, html: () => {
+      const t = hoy(), n = t.y * 10000 + t.m * 100 + t.d;
+      const fechas = [[20261221, "Lun 21 dic", "14:00 a 18:00 h"], [20261228, "Lun 28 dic", "14:00 a 18:00 h"],
+        [20270107, "Jue 7 ene", "9:00 a 13:00 h"], [20270111, "Lun 11 ene", "14:00 a 18:00 h"], [20270114, "Jue 14 ene", "9:00 a 13:00 h"]];
+      const prox = fechas.find(f => f[0] >= n);
+      const filas = fechas.map(f => `<div class="cla-d ${f[0] < n ? "past" : f === prox ? "next" : ""}"><div class="dd">${f[1]}</div><div class="hh">${f[2]}</div>${f === prox ? `<div class="tag">${f[0] === n ? "Hoy" : "Próxima"}</div>` : ""}</div>`).join("");
+      const m1 = n <= 20261218 ? `<div class="cla-m1"><div class="k">${n === 20261218 ? "Hoy · " : ""}Última oportunidad · Módulo 1</div>
+            <div class="t">Viernes 18 de diciembre, de 9:00 a 13:00 h</div>
+            <div class="s">Presencial en la oficina de abastibletec (no en Abastible). <b>Solo 20 cupos.</b><br>Ese día la capacitación usa el sector sur y la cafetería: te pedimos trabajar en el <b>sector norte</b>.</div></div>` : "";
+      return `<section class="slide">
+        <div class="eyebrow rise">Aprendemos juntos · Capacitaciones Claude</div>
+        <div class="cla">
+          <div style="min-width:0">
+            <h2 class="h-m rise d1">Ahora toca el <span class="hl">Módulo 2</span> de Claude</h2>
+            <div class="cla-sub rise d1">En línea por <b>Teams</b>. Elige la fecha que más te acomode:</div>
+            <div class="cla-f rise d2">${filas}</div>
+          </div>
+          <div class="cla-r rise d2">
+            <div class="cla-qr"><img src="data:image/png;base64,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" alt="Código QR de inscripción"><div><div class="t">Inscríbete aquí</div><div class="s">Escanea con tu celular y entra con tu <b style="color:var(--ink)">Claude Enterprise</b>.</div></div></div>
+            ${m1}
+            <div class="cla-sub" style="font-size:21px;margin-top:0">¿Dudas? Escríbenos a la Gerencia de Personas.</div>
+          </div>
+        </div>
+      </section>`; } },
 
   { grupo: "Recordatorio · Enerview sesión 2", dur: 20, cuando: () => { const t = hoy(); return t.y * 10000 + t.m * 100 + t.d <= 20261217; }, html: () => {
       const t = hoy(), esHoy = t.y === 2026 && t.m === 12 && t.d === 17;
