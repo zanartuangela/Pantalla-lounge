@@ -283,29 +283,51 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--sans); }
 @keyframes ofiOk { 0%, 45% { transform: scale(0); } 55% { transform: scale(1.2); } 62%, 100% { transform: scale(1); } }
 
 
-/* Capacitaciones Claude */
-.cla { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 56px; margin-top: 18px; height: 700px; }
-.cla .h-m { margin-top: 0; font-size: 62px; }
-.cla-sub { font-size: 27px; color: var(--ink-muted); margin-top: 14px; }
+/* Enerview ilustración */
+.ener-ill { margin-top: 26px; }
+.ener-ill svg { width: 600px; height: 200px; display: block; }
+.ener-vap { animation: enerVap 3.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.ener-vap.v2 { animation-delay: 1.1s; } .ener-vap.v3 { animation-delay: 2.2s; }
+@keyframes enerVap { 0% { transform: translateY(10px) scale(.5); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(-46px) scale(1.25); opacity: 0; } }
+.ener-line { stroke-dasharray: 420; animation: enerLine 3s linear infinite; }
+@keyframes enerLine { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+.ener-blink { animation: enerBlink 1.6s ease-in-out infinite; }
+@keyframes enerBlink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+
+/* Capacitaciones Claude (acento coral, distinto de Enerview) */
+.cla-slide { --cla: #f28b61; }
+.cla-slide .eyebrow { color: var(--cla); }
+.cla-top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: center; margin-top: 6px; }
+.cla-top .h-l { margin-top: 0; font-size: 80px; }
+.cla-top .h-l .c { color: var(--cla); }
+.cla-sub { font-size: 28px; color: var(--ink-muted); margin-top: 12px; }
 .cla-sub b { color: var(--ink); font-weight: 500; }
-.cla-f { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
-.cla-d { display: grid; grid-template-columns: 170px 1fr auto; align-items: center; gap: 18px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 18px 24px; }
-.cla-d .dd { font-size: 27px; font-weight: 700; }
-.cla-d .hh { font-size: 27px; color: var(--ink-muted); }
-.cla-d.next { border: 2px solid var(--green); box-shadow: 0 0 22px rgba(53,223,10,.18); }
-.cla-d.next .dd { color: var(--green); }
-.cla-d.past { opacity: .4; }
-.cla-d .tag { justify-self: end; font-size: 18px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #04122b; background: var(--green); border-radius: 999px; padding: 4px 14px; }
-.cla-r { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-.cla-qr { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; background: var(--surface-alt); border: 2px solid var(--green); border-radius: var(--r-lg); padding: 22px 26px; }
-.cla-qr img { width: 200px; height: 200px; border-radius: 12px; display: block; }
-.cla-qr .t { font-size: 30px; font-weight: 700; line-height: 1.15; color: var(--green); }
-.cla-qr .s { font-size: 21px; color: var(--ink-muted); margin-top: 8px; line-height: 1.35; }
-.cla-m1 { border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px 26px; }
+.cla-ill svg { width: 300px; height: 190px; display: block; }
+.cla-cal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.cla-t { border-radius: 20px; background: var(--surface-alt); border: 1px solid var(--border); overflow: hidden; text-align: center; position: relative; }
+.cla-t .w { background: rgba(242,139,97,.18); color: var(--cla); font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 8px 0; }
+.cla-t .d { font-size: 64px; font-weight: 700; line-height: 1; margin-top: 12px; }
+.cla-t .m { font-size: 22px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .12em; margin-top: 4px; }
+.cla-t .h { font-size: 21px; color: var(--ink); margin: 10px 0 16px; }
+.cla-t.next { border: 3px solid var(--cla); box-shadow: 0 0 26px rgba(242,139,97,.25); }
+.cla-t.next .w { background: var(--cla); color: #1a0b05; }
+.cla-t.past { opacity: .35; }
+.cla-t .tag { position: absolute; top: 46px; right: 10px; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #1a0b05; background: var(--cla); border-radius: 999px; padding: 3px 10px; }
+.cla-bot { display: grid; grid-template-columns: 540px minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+.cla-qr { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; border: 2px solid var(--cla); border-radius: var(--r-lg); padding: 16px 22px; background: rgba(242,139,97,.07); }
+.cla-qr img { width: 150px; height: 150px; border-radius: 10px; display: block; }
+.cla-qr .t { font-size: 29px; font-weight: 700; color: var(--cla); line-height: 1.15; }
+.cla-qr .s { font-size: 20px; color: var(--ink-muted); margin-top: 6px; line-height: 1.35; }
+.cla-m1 { border: 1px dashed rgba(255,231,20,.55); border-radius: var(--r-lg); padding: 16px 24px; }
 .cla-m1 .k { font-size: 18px; letter-spacing: .14em; text-transform: uppercase; color: #ffe714; font-weight: 700; }
-.cla-m1 .t { font-size: 27px; font-weight: 700; margin-top: 8px; line-height: 1.2; }
-.cla-m1 .s { font-size: 21px; color: var(--ink-muted); margin-top: 8px; line-height: 1.4; }
+.cla-m1 .t { font-size: 28px; font-weight: 700; margin-top: 6px; line-height: 1.2; }
+.cla-m1 .s { font-size: 22px; color: var(--ink-muted); margin-top: 6px; line-height: 1.4; }
 .cla-m1 .s b { color: var(--ink); font-weight: 500; }
+.cla-dot { animation: claDot 1.2s ease-in-out infinite; }
+.cla-dot.d2 { animation-delay: .2s; } .cla-dot.d3 { animation-delay: .4s; }
+@keyframes claDot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+.cla-b2 { animation: claB2 3s ease-in-out infinite; }
+@keyframes claB2 { 0%, 30% { opacity: 0; transform: translateY(8px); } 45%, 100% { opacity: 1; transform: translateY(0); } }
 
 /* Cumpleaños */
 .bday-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 40px; margin-top: 44px; }
@@ -878,26 +900,32 @@ const LAMINAS = [
 
   { grupo: "Aprendemos juntos · Claude", dur: 22, cuando: () => { const t = hoy(); return t.y * 10000 + t.m * 100 + t.d <= 20270114; }, html: () => {
       const t = hoy(), n = t.y * 10000 + t.m * 100 + t.d;
-      const fechas = [[20261221, "Lun 21 dic", "14:00 a 18:00 h"], [20261228, "Lun 28 dic", "14:00 a 18:00 h"],
-        [20270107, "Jue 7 ene", "9:00 a 13:00 h"], [20270111, "Lun 11 ene", "14:00 a 18:00 h"], [20270114, "Jue 14 ene", "9:00 a 13:00 h"]];
+      const fechas = [[20261221, "Lun", "21", "dic", "14:00 a 18:00"], [20261228, "Lun", "28", "dic", "14:00 a 18:00"],
+        [20270107, "Jue", "7", "ene", "9:00 a 13:00"], [20270111, "Lun", "11", "ene", "14:00 a 18:00"], [20270114, "Jue", "14", "ene", "9:00 a 13:00"]];
       const prox = fechas.find(f => f[0] >= n);
-      const filas = fechas.map(f => `<div class="cla-d ${f[0] < n ? "past" : f === prox ? "next" : ""}"><div class="dd">${f[1]}</div><div class="hh">${f[2]}</div>${f === prox ? `<div class="tag">${f[0] === n ? "Hoy" : "Próxima"}</div>` : ""}</div>`).join("");
-      const m1 = n <= 20261218 ? `<div class="cla-m1"><div class="k">${n === 20261218 ? "Hoy · " : ""}Última oportunidad · Módulo 1</div>
-            <div class="t">Viernes 18 de diciembre, de 9:00 a 13:00 h</div>
-            <div class="s">Presencial en la oficina de abastibletec (no en Abastible). <b>Solo 20 cupos.</b><br>Ese día la capacitación usa el sector sur y la cafetería: te pedimos trabajar en el <b>sector norte</b>.</div></div>` : "";
-      return `<section class="slide">
-        <div class="eyebrow rise">Aprendemos juntos · Capacitaciones Claude</div>
-        <div class="cla">
+      const tiles = fechas.map(f => `<div class="cla-t ${f[0] < n ? "past" : f === prox ? "next" : ""}"><div class="w">${f[1]}</div><div class="d tnum">${f[2]}</div><div class="m">${f[3]}</div><div class="h">${f[4]} h</div>${f === prox ? `<div class="tag">${f[0] === n ? "Hoy" : "Próxima"}</div>` : ""}</div>`).join("");
+      const m1 = n <= 20261218 ? `<div class="cla-m1"><div class="k">${n === 20261218 ? "Hoy · " : ""}¿Aún no tomas el Módulo 1? Última oportunidad</div>
+            <div class="t">Viernes 18 dic · 9:00 a 13:00 h · presencial</div>
+            <div class="s">En la oficina de abastibletec (no en Abastible). <b>Solo 20 cupos.</b> Ese día se usan el sector sur y la cafetería: te pedimos trabajar en el <b>sector norte</b>.</div></div>`
+        : `<div class="cla-m1" style="border-style:solid;border-color:var(--border)"><div class="t" style="margin-top:0">¿Dudas?</div><div class="s">Escríbenos a la Gerencia de Personas.</div></div>`;
+      return `<section class="slide cla-slide">
+        <div class="eyebrow rise">Aprendemos juntos · Inteligencia artificial</div>
+        <div class="cla-top">
           <div style="min-width:0">
-            <h2 class="h-m rise d1">Ahora toca el <span class="hl">Módulo 2</span> de Claude</h2>
-            <div class="cla-sub rise d1">En línea por <b>Teams</b>. Elige la fecha que más te acomode:</div>
-            <div class="cla-f rise d2">${filas}</div>
+            <h2 class="h-l rise d1">Capacitación <span class="c">Claude</span> · Módulo 2</h2>
+            <div class="cla-sub rise d1">En línea por <b>Teams</b>, 4 horas. Elige la fecha que más te acomode:</div>
           </div>
-          <div class="cla-r rise d2">
-            <div class="cla-qr"><img src="data:image/png;base64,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" alt="Código QR de inscripción"><div><div class="t">Inscríbete aquí</div><div class="s">Escanea con tu celular y entra con tu <b style="color:var(--ink)">Claude Enterprise</b>.</div></div></div>
-            ${m1}
-            <div class="cla-sub" style="font-size:21px;margin-top:0">¿Dudas? Escríbenos a la Gerencia de Personas.</div>
-          </div>
+          <div class="cla-ill rise d2"><svg viewBox="0 0 300 190" aria-hidden="true">
+            <rect x="8" y="14" width="210" height="76" rx="22" fill="#1c2c4d" stroke="#3a5078" stroke-width="3"/><path d="M40 90 l-10 24 l32 -24 z" fill="#1c2c4d"/>
+            <rect x="34" y="38" width="150" height="10" rx="5" fill="#8fa3bf"/><rect x="34" y="58" width="104" height="10" rx="5" fill="#8fa3bf" opacity=".7"/>
+            <g class="cla-b2"><rect x="96" y="104" width="196" height="70" rx="22" fill="#f28b61"/><path d="M262 174 l14 16 l-2 -16 z" fill="#f28b61"/>
+            <circle class="cla-dot" cx="158" cy="139" r="9" fill="#1a0b05"/><circle class="cla-dot d2" cx="194" cy="139" r="9" fill="#1a0b05"/><circle class="cla-dot d3" cx="230" cy="139" r="9" fill="#1a0b05"/></g>
+          </svg></div>
+        </div>
+        <div class="cla-cal rise d2">${tiles}</div>
+        <div class="cla-bot rise d3">
+          <div class="cla-qr"><img src="data:image/png;base64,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" alt="Código QR de inscripción"><div><div class="t">Inscríbete aquí</div><div class="s">Escanea con tu celular y entra con tu <b style="color:var(--ink)">Claude Enterprise</b>.</div></div></div>
+          ${m1}
         </div>
       </section>`; } },
 
@@ -916,6 +944,22 @@ const LAMINAS = [
             <h2 class="h-m rise d2">Monitoreo Inteligente de <span class="hl">Centrales Térmicas y Vaporizadores</span></h2>
             <div class="ener-pill rise d3"><span class="on">${esHoy ? "HOY" : "Jueves 17 dic"} · 11:00 h</span><span>📍 Sala R12</span><span>1 hora</span></div>
             <p class="lead rise d3" style="font-size:26px;line-height:1.45;color:var(--ink-muted);margin-top:30px">Trae tus dudas y casos de clientes. ¡Te esperamos!</p>
+<div class="ener-ill rise d3"><svg viewBox="0 0 600 200" aria-hidden="true">
+              <rect x="0" y="186" width="600" height="6" rx="3" fill="#3a5078"/>
+              <rect x="20" y="96" width="170" height="90" rx="6" fill="#1c2c4d" stroke="#3a5078" stroke-width="3"/>
+              <path d="M20 96 l40 -26 v26 l40 -26 v26 l40 -26 v26 l50 0" fill="#1c2c4d" stroke="#3a5078" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="150" y="30" width="24" height="70" fill="#3a5078"/><rect x="146" y="26" width="32" height="10" rx="3" fill="#8fa3bf"/>
+              <circle class="ener-vap" cx="162" cy="14" r="12" fill="#c9d3e6"/><circle class="ener-vap v2" cx="170" cy="10" r="10" fill="#c9d3e6"/><circle class="ener-vap v3" cx="154" cy="12" r="9" fill="#c9d3e6"/>
+              <rect x="40" y="120" width="26" height="22" rx="3" fill="#ffe714" opacity=".8"/><rect x="82" y="120" width="26" height="22" rx="3" fill="#ffe714" opacity=".5"/><rect x="124" y="120" width="26" height="22" rx="3" fill="#ffe714" opacity=".8"/>
+              <rect x="226" y="150" width="70" height="36" rx="8" fill="#8fa3bf"/><circle cx="244" cy="150" r="18" fill="#c9d3e6"/><circle cx="278" cy="150" r="18" fill="#c9d3e6"/>
+              <path d="M190 160 h36" stroke="#3a5078" stroke-width="6"/>
+              <path d="M296 166 h40 v-60 h30" fill="none" stroke="var(--green)" stroke-width="3" stroke-dasharray="6 6"/>
+              <circle class="ener-blink" cx="336" cy="166" r="6" fill="var(--green)"/>
+              <rect x="366" y="40" width="220" height="132" rx="12" fill="#0c1f40" stroke="#3a5078" stroke-width="3"/>
+              <rect x="382" y="56" width="70" height="10" rx="5" fill="#8fa3bf"/><circle class="ener-blink" cx="566" cy="61" r="6" fill="var(--green)"/>
+              <path class="ener-line" d="M382 140 l24 -10 l18 14 l22 -40 l20 24 l18 -8 l20 -30 l20 12 l26 -20" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M382 156 h188" stroke="#3a5078" stroke-width="2"/>
+            </svg></div>
           </div>
           <div class="ener-r rise d2"><div class="t">Qué veremos</div>
             <div class="norm">${temas.map(([h, p], i) => `<div class="norm-c"><div class="norm-n">${i + 1}</div><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join("")}</div>
