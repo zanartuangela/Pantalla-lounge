@@ -238,7 +238,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--sans); }
 /* Capacitación Enerview */
 .ener { display: grid; grid-template-columns: 760px minmax(0, 1fr); gap: 64px; margin-top: 18px; height: 700px; }
 .ener-ok { display: inline-block; border: 2px solid var(--green); border-radius: 999px; padding: 10px 24px; font-size: 26px; font-weight: 700; color: var(--green); box-shadow: 0 0 24px rgba(52,196,108,.18); margin-top: 22px; }
-.ener-k { font-size: 26px; color: var(--ink-muted); margin-top: 34px; }
+.ener-s { font-size: 64px; font-weight: 700; line-height: 1.1; margin-top: 30px; }
 .ener .h-m { margin-top: 8px; font-size: 58px; }
 .ener-pill { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .ener-pill span { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 10px 22px; font-size: 25px; font-weight: 500; }
@@ -851,7 +851,7 @@ const LAMINAS = [
         </div>
       </section>` },
 
-  { grupo: "Aprendemos juntos · Enerview", dur: 20, cuando: () => { const t = hoy(); return t.y * 10000 + t.m * 100 + t.d <= 20261217; }, html: () => {
+  { grupo: "Recordatorio · Enerview sesión 2", dur: 20, cuando: () => { const t = hoy(); return t.y * 10000 + t.m * 100 + t.d <= 20261217; }, html: () => {
       const t = hoy(), esHoy = t.y === 2026 && t.m === 12 && t.d === 17;
       const temas = [["Nuestro portafolio", "Las cinco líneas y sus productos"],
         ["Monitoreo Inteligente de Centrales Térmicas", "Disponible (v1.0)"],
@@ -859,11 +859,10 @@ const LAMINAS = [
         ["Conversemos", "Dudas y casos de clientes"],
         ["Dónde encontrar todo", "Material y contactos"]];
       return `<section class="slide">
-        <div class="eyebrow rise">Aprendemos juntos · Capacitación Productos Digitales</div>
+        <div class="eyebrow rise">Recordatorio · Capacitación Productos Digitales</div>
         <div class="ener">
           <div style="min-width:0">
-            <div class="ener-ok rise d1">¡La primera sesión salió increíble! 🙌</div>
-            <div class="ener-k rise d1">${esHoy ? "Hoy es la" : "Se viene la"} <b style="color:var(--ink)">sesión 2</b></div>
+            <div class="ener-s rise d1">${esHoy ? "Hoy · Sesión 2" : "Sesión 2"}</div>
             <h2 class="h-m rise d2">Monitoreo Inteligente de <span class="hl">Centrales Térmicas y Vaporizadores</span></h2>
             <div class="ener-pill rise d3"><span class="on">${esHoy ? "HOY" : "Jueves 17 dic"} · 11:00 h</span><span>📍 Sala R12</span><span>1 hora</span></div>
             <p class="lead rise d3" style="font-size:26px;line-height:1.45;color:var(--ink-muted);margin-top:30px">Trae tus dudas y casos de clientes. ¡Te esperamos!</p>
